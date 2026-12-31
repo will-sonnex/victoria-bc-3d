@@ -1,0 +1,11 @@
+{
+ "name": "Pebble Bay",
+ "why": "a tiny made-up town, to try the engine with and to show what a place needs. Nothing in it is anywhere",
+ "units": "metres; x east, y up, z south",
+ "cartoon light": {"sun": [-0.74, 0.56, 0.36], "sky low": [1.0, 0.93, 0.82], "sky high": [0.62, 0.8, 1.08], "bounce": [4.2, 3.444, 2.436]},
+ "names": ["Pebble Bay", "Goose Lane"],
+ "credit": "Made up",
+ "tile 0 0": [0, 0],
+ "tile size": 400,
+ "without": []
+}

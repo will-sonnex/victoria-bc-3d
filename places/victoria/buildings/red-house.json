@@ -1,0 +1,55 @@
+{
+  "id": "red-house",
+  "name": "the crimson house with the steep roof",
+  "frame": [-575, 9.5, -700],
+  "units": "metres; x east, y up, z south, from the middle of the block; along a wall from its left end as you see it from outside, or 'right - 1' from its right end",
+  "known": {
+    "outline": "measured: the City's outlines",
+    "east and south walls, roof": "seen in street photos",
+    "west and north walls": "guessed, after the two that were seen",
+    "heights": "guessed from photos, to within half a metre"
+  },
+  "materials": {
+    "red brick": {"is": "brick", "finish": "painted", "colour": "#8c2f33", "course": 0.075, "block": [0.22, 0.22], "joint": 0.008, "years": 130},
+    "field stone": {"is": "field stone", "finish": "rough", "colour": "#97908a", "course": 0.35, "block": [0.4, 0.9], "swell": 0.05, "joint": 0.02, "years": 130},
+    "white stone": {"is": "painted stone", "colour": "#d9d3c6"},
+    "trim": {"is": "painted metal", "colour": "#8d877c"},
+    "slates": {"is": "slate", "colour": "#6b6870"},
+    "white frame": {"is": "painted wood", "colour": "#d9d3c6"},
+    "door wood": {"is": "painted wood", "colour": "#3c2a22"},
+    "step": {"is": "concrete", "colour": "#a8a396"},
+    "pot": {"is": "clay", "colour": "#8a5340"},
+    "glass": {"is": "glass", "colour": "#1b1d1e", "blind": "#9c988c"},
+    "door glass": {"is": "glass", "colour": "#4a2f22"},
+    "flat roof": {"is": "gravel", "colour": "#7a7772"}
+  },
+  "openings": {
+    "dressed window": {"deep": 0.2, "frame": "white frame", "glass": "glass", "across": 1, "rows": [0.5, 0.5], "dressed": {"of": "white stone", "wide": 0.2, "ears": 0.12, "arch": 0.16, "stones": 7, "out": 0.08}},
+    "front door": {"deep": 0.45, "frame": "door wood", "glass": "door glass", "across": 2, "rows": [0.75, 0.25]},
+    "dormer window": {"deep": 0.05, "frame": "white frame", "glass": "glass", "across": 1, "rows": [0.5, 0.5]}
+  },
+  "parts": [
+    {
+      "id": "house",
+      "wall": "red brick",
+      "below": 0.75,
+      "top": 8.1,
+      "outline": [[-55.1, -95.5], [-53.9, -82.3], [-34.1, -84.1], [-35.3, -97.2], [-55.1, -95.5]],
+      "walls": [
+        {"id": "w", "openings": [{"id": "w1/1", "is": "dressed window", "from": [1.725, 1.75], "to": [2.675, 3.75]}, {"id": "w1/2", "is": "dressed window", "from": [1.725, 5.35], "to": [2.675, 7.35]}, {"id": "w2/1", "is": "dressed window", "from": [4.525, 1.75], "to": [5.475, 3.75]}, {"id": "w2/2", "is": "dressed window", "from": [4.525, 5.35], "to": [5.475, 7.35]}, {"id": "w3/1", "is": "dressed window", "from": [7.725, 1.75], "to": [8.675, 3.75]}, {"id": "w3/2", "is": "dressed window", "from": [7.725, 5.35], "to": [8.675, 7.35]}, {"id": "w4/1", "is": "dressed window", "from": [10.525, 1.75], "to": [11.475, 3.75]}, {"id": "w4/2", "is": "dressed window", "from": [10.525, 5.35], "to": [11.475, 7.35]}], "dormers": [{"id": "w-dormer 1", "at": 4, "wide": 0.95, "high": 1.35}, {"id": "w-dormer 2", "at": 9, "wide": 0.95, "high": 1.35}]},
+        {"id": "s", "openings": [{"id": "s1/1", "is": "dressed window", "from": [1.725, 1.75], "to": [2.675, 3.75]}, {"id": "s1/2", "is": "dressed window", "from": [1.725, 5.35], "to": [2.675, 7.35]}, {"id": "s2/1", "is": "dressed window", "from": [6.825, 1.75], "to": [7.775, 3.75]}, {"id": "s2/2", "is": "dressed window", "from": [6.825, 5.35], "to": [7.775, 7.35]}, {"id": "s3/1", "is": "dressed window", "from": [9.525, 1.75], "to": [10.475, 3.75]}, {"id": "s3/2", "is": "dressed window", "from": [9.525, 5.35], "to": [10.475, 7.35]}, {"id": "s4/1", "is": "dressed window", "from": [14.825, 1.75], "to": [15.775, 3.75]}, {"id": "s4/2", "is": "dressed window", "from": [14.825, 5.35], "to": [15.775, 7.35]}], "dormers": [{"id": "s-dormer 1", "at": 7.4, "wide": 0.95, "high": 1.35}, {"id": "s-dormer 2", "at": 10.2, "wide": 0.95, "high": 1.35}], "chimneys": [{"at": 4.2, "wide": 1.5, "deep": 1.25, "top": 13.95, "pots": 2}, {"at": 15.6, "wide": 1.5, "deep": 1.25, "top": 13.95, "pots": 2}]},
+        {"id": "e", "openings": [{"id": "e1/1", "is": "dressed window", "from": [1.225, 1.75], "to": [2.175, 3.75]}, {"id": "e1/2", "is": "dressed window", "from": [1.225, 5.35], "to": [2.175, 7.35]}, {"id": "e2/1", "is": "dressed window", "from": [3.625, 1.75], "to": [4.575, 3.75]}, {"id": "e2/2", "is": "dressed window", "from": [3.625, 5.35], "to": [4.575, 7.35]}, {"id": "e3/2", "is": "dressed window", "from": [6.125, 5.35], "to": [7.075, 7.35]}, {"id": "e4/1", "is": "dressed window", "from": [8.625, 1.75], "to": [9.575, 3.75]}, {"id": "e4/2", "is": "dressed window", "from": [8.625, 5.35], "to": [9.575, 7.35]}, {"id": "e5/1", "is": "dressed window", "from": [11.025, 1.75], "to": [11.975, 3.75]}, {"id": "e5/2", "is": "dressed window", "from": [11.025, 5.35], "to": [11.975, 7.35]}, {"id": "e-door", "is": "front door", "from": [5.7, 0.5], "to": [7.5, 3.6]}], "blocks": [{"of": "white stone", "from": [5.09, -0.2, 0.0], "to": [5.61, 0.3, 0.85]}, {"of": "white stone", "from": [7.59, -0.2, 0.0], "to": [8.11, 0.3, 0.85]}, {"of": "white stone", "from": [4.95, 3.4, 0.0], "to": [8.25, 3.85, 0.85]}, {"of": "step", "from": [5.3, 0.1, 0.0], "to": [7.9, 0.5, 1.3]}, {"of": "step", "from": [5.3, -0.3, 0.0], "to": [7.9, 0.15, 1.65]}], "columns": [{"of": "white stone", "at": [5.35, 0.55], "from": 0.3, "to": 3.4, "radius": 0.16}, {"of": "white stone", "at": [7.85, 0.55], "from": 0.3, "to": 3.4, "radius": 0.16}], "arches": [{"of": "white stone", "middle": [6.6, 4.0], "half": 1.2, "high": 0.75, "wide": 0.25, "out": 0.12}], "dormers": [{"id": "e-dormer 1", "at": 2.6, "wide": 0.95, "high": 1.35}, {"id": "e-dormer 2", "at": 6.6, "wide": 1.5, "high": 1.7, "finial": true}, {"id": "e-dormer 3", "at": 10.6, "wide": 0.95, "high": 1.35}]},
+        {"id": "n", "openings": [{"id": "n1/1", "is": "dressed window", "from": [1.725, 1.75], "to": [2.675, 3.75]}, {"id": "n1/2", "is": "dressed window", "from": [1.725, 5.35], "to": [2.675, 7.35]}, {"id": "n2/1", "is": "dressed window", "from": [6.825, 1.75], "to": [7.775, 3.75]}, {"id": "n2/2", "is": "dressed window", "from": [6.825, 5.35], "to": [7.775, 7.35]}, {"id": "n3/1", "is": "dressed window", "from": [9.525, 1.75], "to": [10.475, 3.75]}, {"id": "n3/2", "is": "dressed window", "from": [9.525, 5.35], "to": [10.475, 7.35]}, {"id": "n4/1", "is": "dressed window", "from": [14.825, 1.75], "to": [15.775, 3.75]}, {"id": "n4/2", "is": "dressed window", "from": [14.825, 5.35], "to": [15.775, 7.35]}], "dormers": [{"id": "n-dormer 1", "at": 7.4, "wide": 0.95, "high": 1.35}, {"id": "n-dormer 2", "at": 10.2, "wide": 0.95, "high": 1.35}], "chimneys": [{"at": 4.2, "wide": 1.5, "deep": 1.25, "top": 13.95, "pots": 2}, {"at": 15.6, "wide": 1.5, "deep": 1.25, "top": 13.95, "pots": 2}]}
+      ],
+      "foot of stone": {"of": "field stone", "from": -6.5, "to": 0.75, "out": 0.1},
+      "corner stones": {"of": "white stone", "from": 0.95, "to": 8.0, "high": 0.345, "long": [0.42, 0.62], "out": 0.06},
+      "ledges": [{"of": "trim", "profile": [[0, 0.7], [0.16, 0.72], [0.16, 0.84], [0, 0.95]]}, {"of": "trim", "profile": [[0, 4.42], [0.09, 4.47], [0.09, 4.67], [0, 4.72]]}, {"of": "trim", "profile": [[0, 8.08], [0.1, 8.12], [0.1, 8.4], [0.55, 8.44], [0.55, 8.6], [0.66, 8.7], [0.66, 8.78], [0.3, 8.8]]}],
+      "brackets": {"of": "trim", "every": 1.05, "wide": 0.13, "high": 0.42, "out": 0.42, "at": 8.02},
+      "steep roof": {"of": "slates", "from": 8.78, "to": 12.1, "out": 0.3, "in": 1.45, "hollow": 0.62, "edge": {"of": "trim", "high": 0.28, "out": 0.16}, "top": "flat roof"},
+      "dormer": {"of": "white stone", "roof": "trim", "is": "dormer window", "at": 9.25, "back": 0.62, "deep": 1.7},
+      "chimney": {"of": "trim", "from": 8.5, "back": 0.25, "pot": "pot"},
+      "roofs": [],
+      "glass floors": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# all that is needed to walk through a made-up town (tools/walk.mjs). The rest of requirements.txt is for light, and the picture as in life
+numpy
+shapely

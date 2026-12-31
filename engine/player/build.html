@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Can this device draw a tile by itself?</title>
+<style>body { font: 500 18px/1.5 ui-rounded, system-ui, sans-serif; margin: 40px; background: #8fc1e6; color: #1d2b36; } pre { font: 14px/1.45 ui-monospace, monospace; white-space: pre-wrap; } button { font: inherit; font-weight: 700; padding: 14px 24px; border: 0; border-radius: 12px; background: #e8703a; color: #fff; }</style>
+<h1>Can this device draw a tile by itself?</h1>
+<p id="note">It gets one tile's description and draws it in a worker, three times. Nothing to see, only numbers.</p>
+<button id="go">Start</button><pre id="out"></pre>
+<!--sizes-->
+<script>
+const $ = (id) => document.getElementById(id), out = $("out"), say = (t) => { out.textContent += `${t}\n`; };
+// how long the page itself was held up meanwhile: the worst gap between two pictures
+let worst = 0, before = 0; const tick = (t) => { if (before) worst = Math.max(worst, t - before); before = t; requestAnimationFrame(tick); };
+const once = () => new Promise((ok, no) => { const w = new Worker(window.OVEN); let last = "begun"; const late = setTimeout(() => { w.terminate(); no(new Error(`no answer for 3 minutes after: ${last}`)); }, 180000); w.onmessage = ({ data: d }) => { if (d.at) { last = d.at; try { localStorage.setItem("crumbs build", JSON.stringify({ when: new Date().toISOString(), at: [[Math.round(performance.now()), last]] })); } catch {} return; } clearTimeout(late); w.terminate(); d.done ? ok(d.done) : no(Object.assign(new Error(d.wrong), { parts: d.parts })); }; w.onerror = (e) => { clearTimeout(late); w.terminate(); no(new Error(`${e.message || "the worker died"} after: ${last}`)); }; w.postMessage({ url: window.RECIPE, name: window.TILE }); });
+async function run() {
+  $("go").hidden = true; requestAnimationFrame(tick); const runs = [];
+  try { for (let i = 0; i < 3; i++) { worst = 0; const d = await once(); runs.push({ ...d, worst: Math.round(worst) }); say(`\nRun ${i + 1}: ${(d.bytes / 1e6).toFixed(2)} MB, the page's worst picture ${Math.round(worst)} ms`); for (const [w, t] of d.parts) say(`${String(t).padStart(7)} ms  ${w}`); } say("\nDone. Thank you!"); } catch (e) { say(`\nIt stopped: ${e.message}`); window.result = { kind: "build", wrong: e.message, parts: e.parts, worst: Math.round(worst), runs }; return; }
+  window.result = { kind: "build", tile: window.TILE, cores: navigator.hardwareConcurrency, agent: navigator.userAgent.replace(/\([^)]*\)/, ""), runs };
+  if (/[?&]measure/.test(location.search)) fetch("/result", { method: "POST", body: JSON.stringify(window.result) }).catch(() => {});
+}
+$("go").onclick = run; if (/[?&]now/.test(location.search)) run();
+</script>
+</html>

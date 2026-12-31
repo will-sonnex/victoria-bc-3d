@@ -1,0 +1,7 @@
+// A ledge between two blocks has both its ends inside them, where it's dark. It has to have corners along the way too, or all of it is black.
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import { Building } from "../../engine/hands/real.js"; import { Now, Scene } from "../../engine/kit/mesh.js";
+test("no ledge of a landmark is one long piece", () => {
+  const d = JSON.parse(fs.readFileSync(new URL("../../places/victoria/buildings/legislature.json", import.meta.url))), p = d.parts.find((p) => p.id === "east link"), [a, b] = p.outline, l = Math.hypot(b[0] - a[0], b[1] - a[1]), y = 10.18; assert(l > 10); assert(p.ledges.some((q) => q.profile.some((r) => Math.abs(r[1] - y) < .01))); Now.detail = 1;
+  const at = new Set(); for (const { mesh: g } of new Building({ ...d, parts: [p] }).build(new Scene()).items) for (let i = 0; i < g.n; i++) { const [x, h, z] = g.v.subarray(i * 12, i * 12 + 3); if (Math.abs(h - y) > .02) continue; const t = ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / l, off = Math.abs((x - a[0]) * (b[1] - a[1]) - (z - a[1]) * (b[0] - a[0])) / l; if (off < .3) at.add(Math.round(t * 10) / 10); }
+  const L = [...at].filter((t) => t > -.5 && t < l + .5).sort((x, y) => x - y); assert(L.length > 3, L.join()); for (let i = 1; i < L.length; i++) assert(L[i] - L[i - 1] < 3.3, `nothing between ${L[i - 1]} and ${L[i]} m`);
+});

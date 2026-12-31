@@ -1,0 +1,6 @@
+// Machines of all sorts, made up: does each soon get as many dots as it manages, and does it stay there?
+import test from "node:test"; import assert from "node:assert/strict"; import { Ease } from "../player/ease.js";
+const go = (full, seconds, X = null) => { const e = new Ease({ getExtension: () => X }), seen = []; let gap = 16.7; for (let t = 0; t < seconds * 1000; t += gap) { e.begin(gap); const ms = full(t) * (e.scale ** 2 * .7 + .3); gap = Math.max(Math.ceil((ms + 3) / 16.7), 1) * 16.7; if (X === "know") e.know(ms / (e.scale ** 2 * .7 + .3)); else e.end(false); seen.push([t, e.scale, gap]); } return seen; };
+test("a quick machine keeps all its dots", () => { for (const [, k] of go(() => 7, 60)) assert.equal(k, 1); });
+test("a slow one soon draws in time, and mostly stays there", () => { const s = go(() => 19, 120), late = s.filter(([t, , g]) => t > 8000 && g > 20).length / s.length; assert(late < .03, `${late} late`); assert(s.at(-1)[1] > .65 && s.at(-1)[1] < .9, `${s.at(-1)[1]}`); });
+test("it comes back after a hard view", () => { const s = go((t) => (t > 5000 && t < 15000 ? 22 : 8), 160); assert(Math.min(...s.map((q) => q[1])) < .85); assert(s.at(-1)[1] > .97, `${s.at(-1)[1]}`); });

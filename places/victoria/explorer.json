@@ -1,0 +1,325 @@
+{
+ "title": "Victoria Explorer",
+ "why": "where somebody arrives who explores the section, and where the number keys take them: x, z, the way they look (0 is north, to the right is more), up or down, and a height if they fly",
+ "places": [
+  {
+   "name": "The harbour",
+   "at": [
+    -585,
+    -470,
+    1.35,
+    0.06
+   ]
+  },
+  {
+   "name": "The Empress",
+   "at": [
+    -530,
+    -420,
+    0.6,
+    0.08
+   ]
+  },
+  {
+   "name": "The Legislature",
+   "at": [
+    -625,
+    -335,
+    3.25,
+    0.1
+   ]
+  },
+  {
+   "name": "Wharf Street",
+   "at": [
+    -586,
+    -712,
+    0,
+    0.03
+   ]
+  },
+  {
+   "name": "Government Street",
+   "at": [
+    -456,
+    -866,
+    0.15,
+    0.04
+   ]
+  },
+  {
+   "name": "Along the harbour wall",
+   "at": [
+    -526,
+    -505,
+    -0.36,
+    -0.04
+   ]
+  },
+  {
+   "name": "From the air",
+   "at": [
+    -660,
+    -640,
+    2.55,
+    -0.3,
+    105
+   ]
+  },
+  {
+   "name": "Oak Bay Village",
+   "at": [
+    3190,
+    -1002,
+    1.57,
+    0.03
+   ]
+  },
+  {
+   "name": "Mount Tolmie",
+   "at": [
+    2680,
+    -4360,
+    -2.95,
+    -0.12,
+    132
+   ]
+  },
+  {
+   "name": "Cadboro Bay",
+   "at": [
+    5080,
+    -4600,
+    -1.42,
+    -0.05,
+    9
+   ]
+  },
+  {
+   "name": "Esquimalt village",
+   "at": [
+    -3830,
+    -1444,
+    1.5,
+    0.03
+   ]
+  },
+  {
+   "name": "The Gorge",
+   "at": [
+    -4300,
+    -3700,
+    1.2,
+    -0.2,
+    70
+   ]
+  },
+  {
+   "name": "Royal Roads",
+   "at": [
+    -8300,
+    -1500,
+    0.6,
+    -0.25,
+    130
+   ]
+  },
+  {
+   "name": "Hatley Castle",
+   "at": [
+    -8210,
+    -1889,
+    0,
+    0.08
+   ]
+  },
+  {
+   "name": "Fisgard Lighthouse",
+   "at": [
+    -6318,
+    -1440,
+    -0.6,
+    0.05,
+    9
+   ]
+  }
+ ],
+ "areas, why": "neighbourhoods, for the map. Where each name stands was put by hand: they have no exact edges here",
+ "areas": [
+  {
+   "name": "James Bay",
+   "at": [
+    -1397,
+    286
+   ]
+  },
+  {
+   "name": "Fairfield",
+   "at": [
+    1002,
+    286
+   ]
+  },
+  {
+   "name": "Fernwood",
+   "at": [
+    1260,
+    -1493
+   ]
+  },
+  {
+   "name": "Downtown",
+   "at": [
+    -290,
+    -1159
+   ]
+  },
+  {
+   "name": "Oaklands",
+   "at": [
+    1998,
+    -2716
+   ]
+  },
+  {
+   "name": "Rockland",
+   "at": [
+    1961,
+    -492
+   ]
+  },
+  {
+   "name": "Jubilee",
+   "at": [
+    2515,
+    -1715
+   ]
+  },
+  {
+   "name": "Gonzales",
+   "at": [
+    2293,
+    675
+   ]
+  },
+  {
+   "name": "Vic West",
+   "at": [
+    -1750,
+    -1500
+   ]
+  },
+  {
+   "name": "Burnside",
+   "at": [
+    -1397,
+    -2716
+   ]
+  },
+  {
+   "name": "Hillside",
+   "at": [
+    596,
+    -2494
+   ]
+  },
+  {
+   "name": "Oak Bay",
+   "at": [
+    3991,
+    -715
+   ]
+  },
+  {
+   "name": "Uplands",
+   "at": [
+    4729,
+    -2939
+   ]
+  },
+  {
+   "name": "Esquimalt",
+   "at": [
+    -3350,
+    -1650
+   ]
+  },
+  {
+   "name": "Tillicum",
+   "at": [
+    -2650,
+    -3650
+   ]
+  },
+  {
+   "name": "University",
+   "at": [
+    3511,
+    -5163
+   ]
+  },
+  {
+   "name": "View Royal",
+   "at": [
+    -5250,
+    -4150
+   ]
+  },
+  {
+   "name": "Esquimalt Harbour",
+   "at": [
+    -5950,
+    -2350
+   ]
+  },
+  {
+   "name": "Uptown",
+   "at": [
+    -1065,
+    -3939
+   ]
+  },
+  {
+   "name": "Swan Lake",
+   "at": [
+    -1028,
+    -5163
+   ]
+  },
+  {
+   "name": "Marigold",
+   "at": [
+    -2500,
+    -5200
+   ]
+  },
+  {
+   "name": "Cedar Hill",
+   "at": [
+    965,
+    -4773
+   ]
+  },
+  {
+   "name": "Shelbourne",
+   "at": [
+    1998,
+    -5719
+   ]
+  },
+  {
+   "name": "Gordon Head",
+   "at": [
+    3326,
+    -6831
+   ]
+  },
+  {
+   "name": "Arbutus",
+   "at": [
+    3900,
+    -6500
+   ]
+  }
+ ]
+}

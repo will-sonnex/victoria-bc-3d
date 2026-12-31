@@ -1,0 +1,5 @@
+// A shape that isn't drawn any more is given back after a while, one that is stays, and what's given back can be had again.
+import test from "node:test"; import assert from "node:assert/strict"; import { City } from "../player/city.js";
+test("shapes nobody draws are given back", () => { let freed = []; const s = (n, used) => ({ of: { used, free() { freed.push(n); } } }), c = { shapes: new Map([["old", s("old", 1000)], ["new", s("new", 28000)], ["coming", { of: null }]]), tidy: City.prototype.tidy }; c.tidy(30000); assert.deepEqual(freed, ["old"]); assert.deepEqual([...c.shapes.keys()], ["new", "coming"]); c.tidy(31000); c.tidy(90000); assert.deepEqual(freed, ["old", "new"]); });
+
+test("the simple form of a tile is never drawn beside the real one: whoever draws asks beyond()", async () => { const fs = await import("node:fs"), t = fs.readFileSync(new URL("../player/main.js", import.meta.url), "utf8"); assert(!/around\.(filter|map|forEach)|of (this\.)?city\.around/.test(t)); assert((t.match(/\.beyond\(/g) || []).length === 2, "once for each hand"); });

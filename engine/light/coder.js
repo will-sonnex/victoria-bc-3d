@@ -1,0 +1,12 @@
+// An adaptive binary range coder, as in LZMA: each question (a place in a table) learns how often its answer is yes, and costs as little as it is surprising. Enc writes, Dec reads; num() does whole numbers, small ones cheap. First tried on light.
+const TOP = 2 ** 24;
+export class Enc { constructor() { this.low = 0; this.range = 0xffffffff; this.cache = 0; this.size = 1; this.o = new Uint8Array(1 << 16); this.n = 0; } byte(b) { if (this.n === this.o.length) { const q = new Uint8Array(this.n * 2); q.set(this.o); this.o = q; } this.o[this.n++] = b; }
+  shift() { if (this.low < 0xff000000 || this.low >= 2 ** 32) { const c = this.low >= 2 ** 32 ? 1 : 0; let t = this.cache; do { this.byte(t + c & 255); t = 255; } while (--this.size); this.cache = Math.floor(this.low / TOP) & 255; } this.size++; this.low = (this.low % TOP) * 256; }
+  bit(p, i, b) { const q = p[i], x = (this.range >>> 16) * q; if (b) { this.range = x; p[i] = q + ((65536 - q) >> 5); } else { this.low += x; this.range = (this.range - x) >>> 0; p[i] = q - (q >> 5); } while (this.range < TOP) { this.range = this.range * 256 >>> 0; this.shift(); } return b; }
+  end() { for (let i = 0; i < 5; i++) this.shift(); return this.o.slice(1, this.n); } }
+export class Dec { constructor(u) { this.u = u; this.i = 0; this.range = 0xffffffff; this.code = 0; for (let k = 0; k < 4; k++) this.code = (this.code << 8 | u[this.i++]) >>> 0; }
+  bit(p, i) { const q = p[i], x = (this.range >>> 16) * q >>> 0; let b; if (this.code < x) { this.range = x; p[i] = q + ((65536 - q) >> 5); b = 1; } else { this.code = (this.code - x) >>> 0; this.range = (this.range - x) >>> 0; p[i] = q - (q >> 5); b = 0; } while (this.range < TOP) { this.range = this.range << 8 >>> 0; this.code = (this.code << 8 | this.u[this.i++]) >>> 0; } return b; } }
+export const NUM = 40, table = (n) => new Uint16Array(n * NUM).fill(32768);
+// zero? sign, then one by one up to 14, then as bits
+export function num(c, p, o, v) { o *= NUM; const enc = c instanceof Enc; if (enc) { if (!c.bit(p, o, +(v !== 0))) return 0; c.bit(p, o + 1, +(v < 0)); const a = Math.abs(v); let i = 1; for (; i < 15; i++) if (!c.bit(p, o + 1 + i, +(a > i))) return v; for (let k = 7; k >= 0; k--) c.bit(p, o + 20 + k, (a - 15) >> k & 1); return v; }
+  if (!c.bit(p, o)) return 0; const s = c.bit(p, o + 1); let a = 1; while (a < 15 && c.bit(p, o + 1 + a)) a++; if (a === 15) { let r = 0; for (let k = 7; k >= 0; k--) r |= c.bit(p, o + 20 + k) << k; a += r; } return s ? -a : a; }

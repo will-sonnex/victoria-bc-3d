@@ -1,0 +1,133 @@
+{
+  "id": "customs-house",
+  "name": "the Customs House",
+  "frame": [-575, 9.5, -700],
+  "units": "metres; x east, y up, z south, from the middle of the block; along a wall from its left end as you see it from outside",
+  "known": {
+    "outline": "measured: the City's outlines",
+    "west, south and tower walls": "seen in street photos: how many windows, their kind, the courses, brackets, balls and piers",
+    "heights": "guessed from photos, to within half a metre",
+    "north wall east of the ornate bay, and the corners at the back": "guessed, after the walls that were seen",
+    "blinds": "guessed: about two in three are down some way, and which ones changes from day to day",
+    "new part": "seen from the south and west; its other sides are guessed"
+  },
+  "blinds": {
+    "ne1/1/1": 0.55, "ne1/2/1": 0.7, "ne1/3/2": 1, "ne2/1/2": 0.55, "ne2/2/2": 1, "ne2/3/1": 0.25, "ne3/1/2": 0.7, "ne3/2/1": 0.7, "ne3/3/1": 0.25, "ne4/1/1": 1, "ne4/2/1": 0.7,
+    "nb1/2/1": 0.25, "nb2/1/1": 0.7, "nb2/2/1": 0.25, "nb2/3/1": 1, "nb3/1/1": 0.4, "nb3/2/1": 0.7,
+    "tn1/1/1": 1, "tn1/2/1": 0.4, "tn1/2/2": 1, "tn2/1/1": 0.25, "tn2/1/2": 0.55, "tn2/2/2": 1,
+    "tw1/1/1": 0.25, "tw1/1/2": 0.85, "tw1/2/1": 1, "tw1/2/2": 0.7, "tw1/3/1": 0.55, "tw1/3/2": 0.85, "tw2/1/1": 0.85, "tw2/1/2": 0.55, "tw2/2/1": 0.4, "tw2/2/2": 0.25, "tw2/3/2": 0.25,
+    "ts1/1/2": 0.4, "ts1/2/1": 1, "ts1/2/2": 0.85, "ts1/3/1": 0.55, "ts1/3/2": 0.85,
+    "w1/1/1": 0.4, "w2/1/1": 1, "w2/1/2": 0.7, "w2/2/2": 0.55, "w2/3/2": 0.85, "w3/1/1": 0.7, "w3/2/2": 1, "w3/3/1": 0.55, "w3/3/2": 0.55, "w4/1/1": 0.55, "w4/2/1": 0.85, "w4/3/1": 0.85,
+    "s1/3/1": 0.4, "s2/1/1": 0.85, "s2/2/2": 0.4, "s2/3/1": 0.85, "s2/3/2": 0.4, "s3/1/1": 0.7, "s3/2/1": 0.55, "s4/1/1": 0.85, "s4/1/2": 0.55, "s4/3/1": 0.85, "s5/1/1": 0.25, "s5/1/2": 0.4, "s5/2/2": 0.25, "s5/3/1": 0.7, "s5/3/2": 0.7,
+    "st1/1/1": 0.85, "st1/2/2": 0.85, "st1/3/1": 0.7, "st1/3/2": 1
+  },
+  "materials": {
+    "ashlar":     { "is": "sandstone", "finish": "sawn blocks", "colour": "#aa9e89", "tones": ["#a89f8d", "#b3a68d", "#9f9382", "#a2917a", "#b0a18c", "#97907f", "#a48c78"], "course": 0.4, "block": [0.55, 1.25], "joint": 0.006, "years": 125, "wear": ["streaks under the sills", "rust in some beds", "small pits"] },
+    "carved":     { "is": "sandstone", "finish": "carved, no joints", "colour": "#ab9f8b", "years": 125, "wear": ["darker on top of ledges"] },
+    "rough old":  { "is": "sandstone", "finish": "rough faced blocks", "colour": "#aaa088", "course": 0.5, "block": [0.7, 1.45], "swell": 0.06, "joint": 0.016, "years": 125 },
+    "rough pale": { "is": "sandstone", "finish": "rough faced blocks", "colour": "#d2cdc4", "course": 0.5, "block": [0.7, 1.45], "swell": 0.06, "joint": 0.016, "years": 3 },
+    "carved pale": { "is": "sandstone", "finish": "carved, no joints", "colour": "#d2cbbf", "years": 3 },
+    "limestone":  { "is": "limestone", "finish": "smooth panels", "colour": "#d4ccbc", "course": 0.6, "block": [1.2, 1.2], "joint": 0.005, "years": 3 },
+    "foot":       { "is": "concrete", "finish": "smooth", "colour": "#807c72" },
+    "step":       { "is": "concrete", "finish": "smooth", "colour": "#a8a396" },
+    "green":      { "is": "painted wood", "colour": "#1d2b27" },
+    "black":      { "is": "painted steel", "colour": "#141617" },
+    "roof edge":  { "is": "metal sheet", "colour": "#b9b4a8" },
+    "roof edge new": { "is": "metal sheet", "colour": "#c4bfb4" },
+    "eave":       { "is": "metal sheet", "colour": "#cfc9bd" },
+    "flat roof":  { "is": "gravel", "colour": "#a8a396" },
+    "brass":      { "is": "brass", "colour": "#8c7a4e" },
+    "lamp":       { "is": "painted iron", "colour": "#3b3f3c" },
+    "glass":      { "is": "glass", "colour": "#1b1d1e", "blind": "#9c988c" },
+    "lit room":   { "is": "glass", "colour": "#6b5a40" },
+    "dim room":   { "is": "glass", "colour": "#4b4436" },
+    "shut room":  { "is": "glass", "colour": "#3a3a34" }
+  },
+  "openings": {
+    "cross":  { "wide": 1.12, "deep": 0.27, "frame": "green", "glass": "glass", "parts": [ { "from": 0, "to": 0.6, "less": 0.11, "opens": "sash" }, { "from": 0.6, "to": 1, "less": 0.11, "opens": "fixed" } ], "between": "ashlar" },
+    "cross2": { "wide": 1.12, "deep": 0.27, "frame": "green", "glass": "glass", "parts": [ { "from": 0, "to": 0.56, "less": 0.11, "opens": "sash" }, { "from": 0.56, "to": 1, "less": 0.11, "opens": "fixed" } ], "between": "ashlar" },
+    "sash":   { "wide": 1.12, "deep": 0.27, "frame": "green", "glass": "glass", "parts": [ { "from": 0, "to": 1, "opens": "sash" } ] },
+    "low window": { "deep": 0.3, "sill": 0.95, "head": 2.15, "frame": "green", "bar": 0.07, "glass": "shut room", "post": 0.12, "two when wider than": 1.5, "lintel": { "high": 0.2, "past": 0.1, "out": 0.24 } },
+    "shop door": { "deep": 0.45, "sill": 0.12, "head": 3.0, "frame": "green", "glass": "lit room", "beside": { "wide": 0.42, "panes": 5 }, "over": { "high": 0.5, "panes": 3, "panes when narrow": 2 }, "leaves": 2, "rim": 0.13, "handles": "brass", "step": { "of": "step", "high": 0.14, "out": 0.3 } },
+    "shop window": { "deep": 0.4, "sill": 0.3, "head": 2.9, "frame": "green", "glass": "dim room", "pane": 0.8, "rows": [0.42, 0.36, 0.22] },
+    "tall gate": { "deep": 0.5, "sill": 0.15, "head": 4.6, "frame": "black", "glass": "glass", "across": 3, "rows": [0.7, 0.3] },
+    "wide grid": { "deep": 0.4, "sill": 5.4, "head": 8.4, "frame": "black", "glass": "glass", "across": 4, "rows": [0.3334, 0.3333, 0.3333] },
+    "punched": { "deep": 0.3, "frame": "black", "glass": "glass", "across": 2, "rows": [0.7, 0.3] }
+  },
+  "parts": [
+    {
+      "id": "old",
+      "wall": "ashlar", "trim": "carved", "below": -1.2, "top": 15.3,
+      "storeys": [
+        { "id": "1", "sill": 4.62, "head": 7.35, "opening": "cross" },
+        { "id": "2", "sill": 8.55, "head": 10.95, "opening": "cross2" },
+        { "id": "3", "sill": 12.0, "head": 13.75, "opening": "sash", "grows": 0.55 }
+      ],
+      "pair": { "gap": 0.3 },
+      "sills": { "high": 0.16, "past": 0.12, "out": 0.09 },
+      "courses": [ { "at": 4.0, "high": 0.24, "out": 0.13 }, { "at": 7.72, "high": 0.2, "out": 0.1 }, { "at": 8.16, "high": 0.2, "out": 0.14 }, { "at": 11.3, "high": 0.16, "out": 0.08 }, { "at": 11.62, "high": 0.2, "out": 0.13 } ],
+      "base": { "to": 4.0, "of": "rough old", "foot": { "to": 2.5, "of": "rough pale", "out": 0.16, "cap": { "from": 2.46, "to": 2.68, "out": 0.22, "of": "carved pale" } }, "lamps": { "at": 2.15, "between": "openings", "of": "lamp" } },
+      "crown": {
+        "frieze": { "from": -1.25, "to": -0.2, "out": 0.03, "of": "carved" },
+        "string": { "from": -1.5, "to": -1.28, "out": 0.1 },
+        "half rounds": { "every": 0.5, "radius": 0.21, "at": -1.26, "petals": 5 },
+        "brackets": { "every": 0.62, "wide": 0.24, "from": -0.86, "to": -0.5, "out": 0.52, "cap": { "wide": 0.28, "high": 0.08, "out": 0.56 } },
+        "cornice": { "from": -0.85, "to": 0.12, "out": 0.8 },
+        "parapet": { "from": 0.1, "to": 0.7, "coping": 0.13 },
+        "ball": { "radius": 0.36, "on": { "wide": 0.84, "high": 0.5 }, "cap": { "wide": 1.0, "high": 0.12 }, "high": 1.52 }
+      },
+      "panel": { "high": 0.2, "single": 0.85, "double": [0.85, 0.85], "apart": 0.6, "button": 0.12, "out": 0.13, "rows": { "2": 8.04, "3": 11.48 } },
+      "hood": { "half": 1.85, "at": 7.88, "high": 0.24, "out": 0.42, "blocking": { "half": 1.75, "to": 8.36, "out": 0.2 }, "consoles": { "apart": 3.24, "wide": 0.26, "high": 0.95, "out": 0.34, "at": 6.95 } },
+      "pier": {
+        "foot": { "from": 2.5, "to": 4.0, "out": 0.16 }, "out": 0.1,
+        "banded": { "from": 4.24, "to": 7.7, "bands": 4, "first": 4.5, "every": 0.72, "high": 0.42, "slit": 0.14, "edge": 0.06 },
+        "weave": { "at": 7.5, "every": 0.22, "arm": 0.32, "thick": 0.044, "out": 0.03 },
+        "caps": [ { "at": 7.66, "high": 0.3, "out": 0.26 }, { "at": 8.1, "high": 0.28, "out": 0.3 }, { "at": 10.95, "high": 0.16, "out": 0.2 }, { "at": 11.24, "high": 0.22, "out": 0.26 }, { "at": 11.6, "high": 0.24, "out": 0.28 } ],
+        "fluted": { "spans": [ [8.38, 10.95], [11.84, "top - 1.35"] ], "flutes": 3, "flutes when narrow": 2, "narrow": 1.2, "beads each": 3, "bead": 0.055 }
+      },
+      "outline": [[55.1, 9.7], [36.0, 6.6], [36.15, 5.7], [24.3, 3.8], [24.2, 4.75], [14.8, 3.3], [13.3, 13.0], [22.6, 14.5], [19.4, 34.6], [39.6, 37.9], [38.7, 43.7]],
+      "walls": [
+        { "id": "ne", "is": "north east", "seed": 1, "bays": [ { "id": "ne1", "at": 3, "lights": 2 }, { "id": "ne2", "at": 7.5, "lights": 2 }, { "id": "ne3", "at": 12, "lights": 2 }, { "id": "ne4", "at": 16.5, "lights": 1 } ],
+          "ground": [ { "id": "ne-a", "is": "low window", "at": 4, "wide": 2.2 }, { "id": "ne-b", "is": "low window", "at": 9, "wide": 2.2 }, { "id": "ne-c", "is": "low window", "at": 14, "wide": 2.2 } ] },
+        { "id": "nt", "is": "north turn", "seed": 2 },
+        { "id": "nb", "is": "north bay", "seed": 3, "bays": [ { "id": "nb1", "at": 2.6, "lights": 1, "panels": ["2", "3"] }, { "id": "nb2", "at": 6, "lights": 2, "panels": ["3"] }, { "id": "nb3", "at": 9.4, "lights": 1, "panels": ["2", "3"] } ],
+          "ground": [ { "id": "nb-a", "is": "low window", "at": 2.6, "wide": 1.1 }, { "id": "nb-b", "is": "shop door", "at": 6, "wide": 3 }, { "id": "nb-c", "is": "low window", "at": 9.6, "wide": 1.1 } ],
+          "piers": [ { "id": "nb-p1", "at": 0.75, "wide": 1.4 }, { "id": "nb-p2", "from right": 0.75, "wide": 1.4 } ] },
+        { "id": "nu", "is": "north turn 2", "seed": 4 },
+        { "id": "tn", "is": "tower north", "seed": 5, "taller": 1.7, "bays": [ { "id": "tn1", "at": 2.6, "lights": 2 }, { "id": "tn2", "at": 6.9, "lights": 2 } ],
+          "ground": [ { "id": "tn-a", "is": "low window", "at": 2.6, "wide": 1.6 }, { "id": "tn-b", "is": "low window", "at": 6.9, "wide": 1.6 } ] },
+        { "id": "tw", "is": "tower west", "seed": 6, "taller": 1.7, "bays": [ { "id": "tw1", "at": 2.8, "lights": 2 }, { "id": "tw2", "at": 7.0, "lights": 2 } ],
+          "ground": [ { "id": "tw-a", "is": "shop window", "at": 4.9, "wide": 5.0 } ] },
+        { "id": "ts", "is": "tower south", "seed": 7, "taller": 1.7, "bays": [ { "id": "ts1", "at": 4.7, "lights": 2 } ] },
+        { "id": "w", "is": "west", "seed": 8, "bays": [ { "id": "w1", "at": 1.7, "lights": 1 }, { "id": "w2", "at": 6.3, "lights": 2 }, { "id": "w3", "at": 11.9, "lights": 2 }, { "id": "w4", "at": 16.5, "lights": 1 } ],
+          "ground": [ { "id": "w-a", "is": "shop door", "at": 6.3, "wide": 3 }, { "id": "w-b", "is": "low window", "at": 9.2, "wide": 1.9 }, { "id": "w-c", "is": "shop door", "at": 11.9, "wide": 2.7 }, { "id": "w-d", "is": "low window", "at": 15.4, "wide": 2.0 } ],
+          "piers": [ { "id": "w-p1", "from right": 0.8, "wide": 1.35 } ] },
+        { "id": "s", "is": "south", "seed": 9, "bays": [ { "id": "s1", "at": 2.7, "lights": 1, "panels": ["2", "3"] }, { "id": "s2", "at": 5.9, "lights": 2, "panels": ["3"], "hood": true }, { "id": "s3", "at": 9.1, "lights": 1, "panels": ["2", "3"] }, { "id": "s4", "at": 13.9, "lights": 2, "panels": ["3"] }, { "id": "s5", "at": 17.9, "lights": 2, "panels": ["3"] } ],
+          "ground": [ { "id": "s-a", "is": "low window", "at": 2.4, "wide": 1.2 }, { "id": "s-b", "is": "shop door", "at": 5.9, "wide": 2.8 }, { "id": "s-c", "is": "low window", "at": 9.2, "wide": 1.2 }, { "id": "s-d", "is": "shop window", "at": 14.6, "wide": 3.4 }, { "id": "s-e", "is": "low window", "at": 18.4, "wide": 1.6 } ],
+          "piers": [ { "id": "s-p1", "at": 0.8, "wide": 1.35 }, { "id": "s-p2", "at": 11.4, "wide": 1.5 } ] },
+        { "id": "st", "is": "south turn", "seed": 10, "bays": [ { "id": "st1", "at": 2.9, "lights": 2 } ], "ground": [ { "id": "st-a", "is": "low window", "at": 2.9, "wide": 1.8 } ] }
+      ],
+      "crowns": [ { "corners": [0, 4] }, { "corners": [7, 10], "balls": [[19.8, 34.2], [30.4, 35.9]] }, { "corners": [4, 7], "taller": 1.7, "balls": [[15.2, 3.75], [13.75, 12.6]] } ],
+      "roofs": [ { "of": "flat roof", "at": 15.4, "corners": [0, 2, 3, 4, 7, 8, 9, 10] }, { "of": "flat roof", "at": 17.05, "corners": [4, 5, 6, 7], "and": [[23.6, 9.6]] } ],
+      "back of tower": { "from": 15.0, "to": 17.7, "corners": [7, 4], "of": "carved" },
+      "glass floors": [ { "id": "g1", "at": 15.4, "high": 2.9, "pane": 1.9, "out": 0.95, "edge": 0.42, "of": "roof edge", "frame": "black", "outline": [[37.5, 9.2], [26.0, 7.2], [22.2, 32.6], [36.8, 35.0]] }, { "id": "g2", "at": 17.1, "high": 2.6, "pane": 1.9, "out": 0.95, "edge": 0.42, "of": "roof edge", "frame": "black", "outline": [[24.6, 7.2], [17.0, 6.0], [16.0, 11.2], [24.0, 12.4]] } ]
+    },
+    {
+      "id": "new",
+      "wall": "limestone", "below": -1.5, "top": 19.2,
+      "outline": [[38.7, 43.7], [49.6, 45.4], [48.6, 51.2], [70.5, 62.0], [75.3, 31.7], [77.4, 32.0], [78.2, 27.3], [76.1, 26.9], [78.6, 10.9], [55.5, 7.2], [55.1, 9.7]],
+      "bay": { "about": 5.2, "holds": [ { "is": "tall gate", "half": 0.36 }, { "is": "wide grid", "half": 0.36 }, { "is": "punched", "sill": 9.6, "head": 11.8, "sides": [0.06, 0.4] }, { "is": "punched", "sill": 12.9, "head": 15.1, "sides": [0.06, 0.4] }, { "is": "punched", "sill": 16.2, "head": 18.2, "sides": [0.06, 0.4] } ] },
+      "courses": [ { "at": 8.75, "high": 0.2, "out": 0.08 } ],
+      "foot": { "high": 0.55, "out": 0.06, "of": "foot" },
+      "walls": [
+        { "id": "nc", "is": "set back behind balconies", "back": 1.6, "gate": { "id": "nc-a", "wide less": 1.0, "head": 4.4, "across": 5, "rows": 3, "of": "black" }, "balconies": { "out": 1.5, "at": [4.9, 8.4, 11.9, 15.4], "seed": 1 } },
+        { "id": "nd", "is": "behind balconies", "balconies": { "out": 1.4, "at": [4.9, 8.4, 11.9, 15.4], "seed": 2 } },
+        { "id": "n1", "seed": 18 }, { "id": "n2", "seed": 27 }, { "id": "n3", "seed": 36 }, { "id": "n4", "seed": 45 }, { "id": "n5", "seed": 54 }, { "id": "n6", "seed": 63 }, { "id": "n7", "seed": 72 }, { "id": "n8", "seed": 81 }
+      ],
+      "balcony": { "of": "black", "floor": 0.22, "rail": 1.05, "bar every": 0.115, "post": 0.14, "door": { "high": 2.5, "less": 0.8, "across": 3, "rows": [0.8, 0.2] } },
+      "eave": { "at": 19.0, "high": 0.5, "out": 1.25, "of": "eave" },
+      "roofs": [ { "of": "flat roof", "at": 19.4 } ],
+      "glass floors": [ { "id": "g3", "at": 19.4, "high": 3.0, "pane": 1.9, "out": 0.95, "edge": 0.42, "of": "roof edge new", "frame": "black", "outline": [[52, 12], [52, 42.5], [54, 50], [68, 56.5], [72, 34], [74, 14.5]] } ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{"units": "metres; x east, y up, z south, from the middle of the map", "tile": "5_9",
+"houses": [
+{"id":"house 3529001","type":"new duplex","seed":407,"outline":[[940.2,1492.3],[932.4,1498.5],[942.2,1511.0],[950.0,1504.9]],"foot":2.52,"ground":4.21,"top":6.95,"lie":[3.32,4.14,4.81,3.97],"door":[1,7.19,4.63],"front":1,"walk":5.6,"known":{"outline":"map","heights":"lidar","sort":"neighbours","walls":"neighbours","colours":"neighbours"},"walls":"stucco","colours":["#ddd5b8","#ebe9e1","#4a3f38"],"without":["door"]}
+]}

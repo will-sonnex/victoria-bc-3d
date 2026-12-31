@@ -1,0 +1,4 @@
+{"units": "metres; x east, y up, z south, from the middle of the map", "tile": "13_-5",
+"houses": [
+{"id":"house 4315001","type":"stucco box","seed":126,"outline":[[4199.9,-3832.4],[4196.0,-3823.9],[4200.6,-3821.8],[4197.2,-3814.5],[4208.1,-3809.5],[4210.2,-3814.2],[4207.1,-3815.6],[4213.9,-3830.5],[4206.6,-3833.8],[4204.9,-3830.1]],"foot":53.04,"ground":54.85,"top":61.37,"lie":[54.95,55.14,54.92,54.78,53.84,53.87,54.06,54.07,54.66,54.74],"door":[0,3.37,54.98],"front":0,"walk":17.07,"known":{"outline":"map","heights":"lidar","sort":"guess","walls":"neighbours","colours":"neighbours"},"walls":"drop siding","colours":["#c2c0b9","#ebe9e1","#3e4448"],"path":13.06}
+]}

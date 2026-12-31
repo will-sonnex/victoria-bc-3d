@@ -1,0 +1,49 @@
+{
+ "name": "Victoria",
+ "what": "Greater Victoria, British Columbia. The middle is from the City's open data, the rest from OpenStreetMap by way of Overture and the lidar. docs/VICTORIA.md says what's measured and what's guessed",
+ "units": "metres; x east, y up, z south",
+ "cartoon light": {
+  "sun": [-0.74, 0.56, 0.36],
+  "sky low": [1, 0.93, 0.82],
+  "sky high": [0.62, 0.8, 1.08],
+  "bounce": [4.2, 3.444, 2.436],
+  "why": "the sun of a game it's drawn for, so that both can stand side by side"
+ },
+ "names": [
+  "Victoria",
+  "Wharf",
+  "Customs",
+  "Empress",
+  "Langley",
+  "Bastion",
+  "James Bay",
+  "Oak Bay",
+  "Saanich",
+  "Legislature",
+  "Parliament"
+ ],
+ "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation. Contains information licensed under the Open Government Licence – City of Victoria. Contains information licensed under the Open Government Licence – Canada",
+ "without": [
+  "cars"
+ ],
+ "earth": {
+  "crs": "EPSG:32610",
+  "zero": [473245, 5362751],
+  "why": "where x 0, z 0 lies, in metres east and north: an anchor to count from. engine/earth.js makes latitude and longitude of any spot"
+ },
+ "tile 0 0": [-1400, -2200],
+ "tile size": 400,
+ "leave out": {
+  "why": "landmarks that nobody has described yet, and 8203, which is a truck that was parked by the water when the lidar flew over",
+  "ids": [
+   "house 8203",
+   "house 710",
+   "house 4480",
+   "house 4731",
+   "house 7119",
+   "house 7260",
+   "house 7267",
+   "house 8337"
+  ]
+ }
+}

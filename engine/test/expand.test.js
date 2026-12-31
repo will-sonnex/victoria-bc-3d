@@ -1,0 +1,13 @@
+import { sorts } from "../place.js"; import assert from "node:assert"; import fs from "node:fs"; import test from "node:test"; import { expand } from "../expand.js"; import { wrong } from "../check.js"; import { lines } from "../lines.js";
+const places = (process.env.PLACES || "").split(" ").filter(Boolean), read = (f) => JSON.parse(fs.readFileSync(f));
+for (const place of places) if (lines(place).houses.length) test(`every short line of ${place} becomes a whole building`, () => {
+  // every tenth, and ALL=1 for all of them (homes.faults looks at each of them anyway)
+  const { houses: every, sources } = lines(place), houses = every.filter((_, i) => process.env.ALL || i % 10 === 0), T = { ...read(sorts(place, "types")), sources }, bad = []; let n = 0;
+  for (const h of houses) { const d = expand(h, T), w = wrong(d); n += d.parts.flatMap((p) => p.walls).flatMap((q) => q.openings || []).length; if (w.length) bad.push(`${h.id} (${h.type}): ${w.slice(0, 2).join(" | ")}`); assert.deepEqual(expand(h, T), d); }
+  // no two openings on each other, and none past the end of its wall
+  for (const h of houses) for (const p of expand(h, T).parts) p.walls.forEach((w, i) => { const [a, b] = [p.outline[i], p.outline[i + 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), O = w.openings || []; O.forEach((o, k) => { if (o.from[0] < -.01 || o.to[0] > L + .01) bad.push(`${h.id}/${o.id}: past the end of its wall`); for (const q of O.slice(k + 1)) if (o.from[0] < q.to[0] - .01 && q.from[0] < o.to[0] - .01 && o.from[1] < q.to[1] - .01 && q.from[1] < o.to[1] - .01) bad.push(`${h.id} (${h.type}): ${o.id} is on ${q.id}`); }); });
+  // every way in can be reached: what's under it, or the last step before it, is on the ground
+  for (const h of houses) { const S = h.outline, lie = (i, x) => { const a = S[i], b = S[(i + 1) % S.length]; return h.lie[i] + (h.lie[(i + 1) % S.length] - h.lie[i]) * Math.min(Math.max(x / Math.hypot(b[0] - a[0], b[1] - a[1]), 0), 1); };
+    for (const p of expand(h, T).parts) for (const w of p.walls) for (const o of w.openings || []) if (/^(door|back door|door \d+|shop \d+\/door)$/.test(o.id)) { const i = parseInt(w.id.slice(1)), start = p.outline[p.walls.indexOf(w)], x = (o.from[0] + o.to[0]) / 2, q = (w.porches || []).find((q) => q.from <= x && q.to >= x), y = q?.steps ? q.floor - q.steps.count * .18 : q ? q.floor : o.from[1], g = lie(i, x + Math.hypot(start[0] - S[i][0], start[1] - S[i][1]) /* the second half of a long wall begins further on */); if (y > Math.max(g, h.foot) + .3) bad.push(`${h.id} (${h.type}): its ${o.id} ends ${(y - g).toFixed(2)} above the ground`); } }
+  console.log(houses.length, "buildings,", n, "openings"); assert.equal(bad.length, 0, `${bad.length} are wrong\n${bad.slice(0, 25).join("\n")}`);
+});

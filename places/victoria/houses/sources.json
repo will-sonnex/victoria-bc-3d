@@ -1,0 +1,19 @@
+{
+ "map": "measured: the city's map and lidar, and outside of the City of Victoria OpenStreetMap by way of Overture",
+ "lidar": "measured: fitted to the lidar",
+ "tree": "guessed: the lidar sees a tree over it",
+ "unseen": "guessed: the lidar sees nothing there, so it's newer or under trees",
+ "guess": "guessed: from its size, roof, age and what the lot is used for",
+ "plain": "guessed: left plain on purpose, only its outline and height",
+ "yard": "guessed: a step behind the street or the sidewalk, half way to the neighbours",
+ "street": "guessed: in the middle of the wall that looks at the nearest street, or beside it",
+ "photos": "seen: in street photos",
+ "neighbours": "guessed: like what was seen in photos of the buildings near it",
+ "part": "measured: it touches another part of the same building, on the same lot or on its roof",
+ "plan": "guessed: cut from one outline by the lidar's heights",
+ "parted": "measured: the map's low block, shared out between the houses that stand on it",
+ "account": "seen: the heritage foundation's account of it",
+ "city list": "measured: how old it is and how many storeys it has, from a list of the city's",
+ "rough": "guessed: a landmark, only roughly, until it's described by hand",
+ "address": "measured: the street it belongs to"
+}

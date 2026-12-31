@@ -1,0 +1,4 @@
+{"units": "metres; x east, y up, z south, from the middle of the map", "tile": "2_8",
+"houses": [
+{"id":"house 4737","type":"shed","seed":78,"outline":[[-204.9,1127.3],[-202.9,1123.8],[-209.6,1120.1],[-211.5,1123.6]],"foot":17.3,"ground":18.1,"top":20.8,"lie":[17.64,17.84,18.02,17.53],"known":{"outline":"map","heights":"map","sort":"guess"}}
+]}

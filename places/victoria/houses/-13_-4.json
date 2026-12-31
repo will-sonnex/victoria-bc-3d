@@ -1,0 +1,5 @@
+{"units": "metres; x east, y up, z south, from the middle of the map", "tile": "-13_-4",
+"houses": [
+{"id":"house 1716001","type":"low hall","seed":81,"outline":[[-6583.9,-3517.3],[-6578.7,-3525.4],[-6587.1,-3530.7],[-6592.3,-3522.6]],"foot":8.61,"ground":9.93,"top":12.33,"lie":[9.41,9.57,10.05,9.98],"known":{"outline":"map","heights":"lidar","sort":"plain"}},
+{"id":"house 1716002","type":"low hall","seed":533,"outline":[[-6561.9,-3514.8],[-6561.3,-3505.6],[-6554.8,-3506.0],[-6555.3,-3515.2]],"foot":6.07,"ground":7.21,"top":9.73,"lie":[7.2,7.07,6.87,7.04],"known":{"outline":"map","heights":"lidar","sort":"plain"}}
+]}

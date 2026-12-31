@@ -1,0 +1,31 @@
+# On each pull request, and each change of main. It only reads, and there are no secrets.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r engine/requirements-small.txt
+      - name: The descriptions
+        run: node engine/tools/check.mjs places/*
+      - name: The tests
+        run: PLACES=places/victoria node --test engine/test/*.test.js explorer/test/*.test.js
+      - name: A town from nothing
+        run: node engine/tools/walk.mjs places/pebble-bay --once
+      - name: Nothing private
+        run: node engine/tools/private.mjs

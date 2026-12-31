@@ -1,0 +1,46 @@
+{
+  "id": "cream-block",
+  "name": "the cream block with yellow ribs",
+  "frame": [-575, 9.5, -700],
+  "units": "metres; x east, y up, z south, from the middle of the block; along a wall from its left end as you see it from outside, or 'right - 1' from its right end",
+  "known": {
+    "outline": "measured: the City's outlines",
+    "west and south walls": "seen in street photos, from afar",
+    "heights": "guessed from photos, to within a metre",
+    "east wall": "guessed"
+  },
+  "materials": {
+    "cream": {"is": "plaster", "colour": "#cfc3a2"},
+    "yellow": {"is": "plaster", "colour": "#b89a58"},
+    "awning cloth": {"is": "cloth", "colour": "#6e3b33"},
+    "window frame": {"is": "painted steel", "colour": "#141617"},
+    "flat roof": {"is": "gravel", "colour": "#a8a396"},
+    "glass": {"is": "glass", "colour": "#1b1d1e", "blind": "#9c988c"}
+  },
+  "openings": {
+    "shop front": {"deep": 0.4, "frame": "window frame", "glass": "glass", "across": 3, "rows": [0.7, 0.3]},
+    "window": {"deep": 0.2, "frame": "window frame", "glass": "glass", "across": 2, "rows": [0.7, 0.3]}
+  },
+  "parts": [
+    {
+      "id": "block",
+      "wall": "cream",
+      "below": -1,
+      "top": 13.6,
+      "outline": [[-14.25, -106.6], [-13.2, -92.7], [18.4, -87.32], [20.9, -102.0]],
+      "patterns": {
+        "bay west": {"openings": [{"id": "shop", "is": "shop front", "from": [0.806, 0.4], "to": [4.006, 3.2]}, {"id": "1", "is": "window", "from": [1.356, 4.7], "to": [3.456, 6.5]}, {"id": "2", "is": "window", "from": [1.356, 8.0], "to": [3.456, 9.8]}, {"id": "3", "is": "window", "from": [1.356, 11.0], "to": [3.456, 12.8]}], "blocks": [{"of": "yellow", "from": [-0.33, 3.6, 0.0], "to": [-0.15, 14.1, 0.16]}, {"of": "yellow", "from": [-0.09, 3.6, 0.0], "to": [0.09, 14.1, 0.23]}, {"of": "yellow", "from": [0.15, 3.6, 0.0], "to": [0.33, 14.1, 0.16]}, {"of": "cream", "from": [-0.4, 3.4, 0.0], "to": [0.4, 3.65, 0.3]}]},
+        "bay south": {"openings": [{"id": "shop", "is": "shop front", "from": [0.712, 0.4], "to": [3.912, 3.2]}, {"id": "1", "is": "window", "from": [1.262, 4.7], "to": [3.362, 6.5]}, {"id": "2", "is": "window", "from": [1.262, 8.0], "to": [3.362, 9.8]}, {"id": "3", "is": "window", "from": [1.262, 11.0], "to": [3.362, 12.8]}], "blocks": [{"of": "yellow", "from": [-0.33, 3.6, 0.0], "to": [-0.15, 14.1, 0.16]}, {"of": "yellow", "from": [-0.09, 3.6, 0.0], "to": [0.09, 14.1, 0.23]}, {"of": "yellow", "from": [0.15, 3.6, 0.0], "to": [0.33, 14.1, 0.16]}, {"of": "cream", "from": [-0.4, 3.4, 0.0], "to": [0.4, 3.65, 0.3]}]},
+        "bay east": {"openings": [{"id": "shop", "is": "shop front", "from": [0.934, 0.4], "to": [4.134, 3.2]}, {"id": "1", "is": "window", "from": [1.484, 4.7], "to": [3.584, 6.5]}, {"id": "2", "is": "window", "from": [1.484, 8.0], "to": [3.584, 9.8]}, {"id": "3", "is": "window", "from": [1.484, 11.0], "to": [3.584, 12.8]}], "blocks": [{"of": "yellow", "from": [-0.33, 3.6, 0.0], "to": [-0.15, 14.1, 0.16]}, {"of": "yellow", "from": [-0.09, 3.6, 0.0], "to": [0.09, 14.1, 0.23]}, {"of": "yellow", "from": [0.15, 3.6, 0.0], "to": [0.33, 14.1, 0.16]}, {"of": "cream", "from": [-0.4, 3.4, 0.0], "to": [0.4, 3.65, 0.3]}]}
+      },
+      "walls": [
+        {"id": "west", "rows": [{"of": "bay west", "from": 0, "to": "right", "times": 3}], "blocks": [{"of": "yellow", "from": ["right - 0.2", 3.6, 0.0], "to": ["right - 0.02", 14.1, 0.16]}, {"of": "yellow", "from": ["right - 0.44", 3.6, 0.0], "to": ["right - 0.26", 14.1, 0.23]}, {"of": "yellow", "from": ["right - 0.68", 3.6, 0.0], "to": ["right - 0.5", 14.1, 0.16]}], "rails": [{"of": "cream", "from": 0, "to": "right", "profile": [[0, 3.4], [0.12, 3.4299999999999997], [0.12, 3.58], [0, 3.62]]}, {"of": "cream", "from": 0, "to": "right", "profile": [[0, 12.95], [0.12, 12.979999999999999], [0.12, 13.129999999999999], [0, 13.17]]}, {"of": "awning cloth", "from": 0, "to": "right", "profile": [[1.32, 2.55], [1.3, 2.75], [0, 3.35]]}]},
+        {"id": "south", "rows": [{"of": "bay south", "from": 0, "to": "right", "times": 7}], "blocks": [{"of": "yellow", "from": ["right - 0.2", 3.6, 0.0], "to": ["right - 0.02", 14.1, 0.16]}, {"of": "yellow", "from": ["right - 0.44", 3.6, 0.0], "to": ["right - 0.26", 14.1, 0.23]}, {"of": "yellow", "from": ["right - 0.68", 3.6, 0.0], "to": ["right - 0.5", 14.1, 0.16]}], "rails": [{"of": "cream", "from": 0, "to": "right", "profile": [[0, 3.4], [0.12, 3.4299999999999997], [0.12, 3.58], [0, 3.62]]}, {"of": "cream", "from": 0, "to": "right", "profile": [[0, 12.95], [0.12, 12.979999999999999], [0.12, 13.129999999999999], [0, 13.17]]}, {"of": "awning cloth", "from": 0, "to": "right", "profile": [[1.32, 2.55], [1.3, 2.75], [0, 3.35]]}]},
+        {"id": "east", "rows": [{"of": "bay east", "from": 0, "to": "right", "times": 3}], "blocks": [{"of": "yellow", "from": ["right - 0.2", 3.6, 0.0], "to": ["right - 0.02", 14.1, 0.16]}, {"of": "yellow", "from": ["right - 0.44", 3.6, 0.0], "to": ["right - 0.26", 14.1, 0.23]}, {"of": "yellow", "from": ["right - 0.68", 3.6, 0.0], "to": ["right - 0.5", 14.1, 0.16]}], "rails": [{"of": "cream", "from": 0, "to": "right", "profile": [[0, 3.4], [0.12, 3.4299999999999997], [0.12, 3.58], [0, 3.62]]}, {"of": "cream", "from": 0, "to": "right", "profile": [[0, 12.95], [0.12, 12.979999999999999], [0.12, 13.129999999999999], [0, 13.17]]}, {"of": "awning cloth", "from": 0, "to": "right", "profile": [[1.32, 2.55], [1.3, 2.75], [0, 3.35]]}]}
+      ],
+      "ledges": [{"of": "cream", "profile": [[0, 13.5], [0.2, 13.55], [0.24, 13.8], [0, 13.86]]}],
+      "roofs": [{"of": "flat roof", "at": 13.6}],
+      "glass floors": []
+    }
+  ]
+}

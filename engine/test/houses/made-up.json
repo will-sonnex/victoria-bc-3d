@@ -1,0 +1,362 @@
+{
+ "id": "made-up",
+ "name": "a made-up house",
+ "units": "metres; x east, y up, z south",
+ "known": {
+  "all of it": "guessed: it stands nowhere"
+ },
+ "materials": {
+  "brick": {
+   "is": "brick",
+   "colour": "#8a4a38",
+   "course": 0.3,
+   "block": [
+    0.4,
+    0.8
+   ]
+  },
+  "stone": {
+   "is": "sandstone",
+   "colour": "#b8ad98",
+   "finish": "rough faced blocks",
+   "course": 0.5,
+   "block": [
+    0.7,
+    1.4
+   ],
+   "swell": 0.05
+  },
+  "wood": {
+   "is": "painted wood",
+   "colour": "#2a3b52"
+  },
+  "tin": {
+   "is": "metal sheet",
+   "colour": "#a0a4a6"
+  },
+  "glass": {
+   "is": "glass",
+   "colour": "#1b1d1e",
+   "blind": "#c0baa8"
+  }
+ },
+ "openings": {
+  "sash": {
+   "wide": 1,
+   "deep": 0.2,
+   "frame": "wood",
+   "glass": "glass",
+   "parts": [
+    {
+     "from": 0,
+     "to": 1,
+     "opens": "sash"
+    }
+   ]
+  },
+  "shop": {
+   "deep": 0.3,
+   "sill": 0.4,
+   "head": 2.6,
+   "frame": "wood",
+   "glass": "glass",
+   "pane": 0.9,
+   "rows": [
+    0.7,
+    0.3
+   ]
+  }
+ },
+ "parts": [
+  {
+   "pair": {
+    "gap": 0.25
+   },
+   "sills": {
+    "high": 0.16,
+    "past": 0.12,
+    "out": 0.09
+   },
+   "crown": {
+    "frieze": {
+     "from": -1.25,
+     "to": -0.2,
+     "out": 0.03,
+     "of": "stone"
+    },
+    "string": {
+     "from": -1.5,
+     "to": -1.28,
+     "out": 0.1
+    },
+    "half rounds": {
+     "every": 0.5,
+     "radius": 0.21,
+     "at": -1.26,
+     "petals": 5
+    },
+    "brackets": {
+     "every": 0.8,
+     "wide": 0.24,
+     "from": -0.86,
+     "to": -0.5,
+     "out": 0.35,
+     "cap": {
+      "wide": 0.28,
+      "high": 0.08,
+      "out": 0.38
+     }
+    },
+    "cornice": {
+     "from": -0.85,
+     "to": 0.12,
+     "out": 0.5
+    },
+    "parapet": {
+     "from": 0.1,
+     "to": 0.7,
+     "coping": 0.13
+    },
+    "ball": {
+     "radius": 0.36,
+     "on": {
+      "wide": 0.84,
+      "high": 0.5
+     },
+     "cap": {
+      "wide": 1.0,
+      "high": 0.12
+     },
+     "high": 1.52
+    }
+   },
+   "panel": {
+    "high": 0.2,
+    "single": 0.85,
+    "double": [
+     0.85,
+     0.85
+    ],
+    "apart": 0.6,
+    "button": 0.12,
+    "out": 0.13,
+    "rows": {
+     "2": 8.04,
+     "3": 11.48
+    }
+   },
+   "hood": {
+    "half": 1.85,
+    "at": 7.88,
+    "high": 0.24,
+    "out": 0.42,
+    "blocking": {
+     "half": 1.75,
+     "to": 8.36,
+     "out": 0.2
+    },
+    "consoles": {
+     "apart": 3.24,
+     "wide": 0.26,
+     "high": 0.95,
+     "out": 0.34,
+     "at": 6.95
+    }
+   },
+   "pier": {
+    "foot": {
+     "from": 2.5,
+     "to": 4.0,
+     "out": 0.16
+    },
+    "out": 0.1,
+    "banded": {
+     "from": 4.24,
+     "to": 7.7,
+     "bands": 4,
+     "first": 4.5,
+     "every": 0.72,
+     "high": 0.42,
+     "slit": 0.14,
+     "edge": 0.06
+    },
+    "weave": {
+     "at": 7.5,
+     "every": 0.22,
+     "arm": 0.32,
+     "thick": 0.044,
+     "out": 0.03
+    },
+    "caps": [
+     {
+      "at": 7.66,
+      "high": 0.3,
+      "out": 0.26
+     },
+     {
+      "at": 8.1,
+      "high": 0.28,
+      "out": 0.3
+     },
+     {
+      "at": 10.95,
+      "high": 0.16,
+      "out": 0.2
+     },
+     {
+      "at": 11.24,
+      "high": 0.22,
+      "out": 0.26
+     },
+     {
+      "at": 11.6,
+      "high": 0.24,
+      "out": 0.28
+     }
+    ],
+    "fluted": {
+     "spans": [
+      [
+       8.38,
+       10.95
+      ],
+      [
+       11.84,
+       "top - 1.35"
+      ]
+     ],
+     "flutes": 3,
+     "flutes when narrow": 2,
+     "narrow": 1.2,
+     "beads each": 3,
+     "bead": 0.055
+    }
+   },
+   "id": "house",
+   "wall": "brick",
+   "trim": "stone",
+   "below": -0.5,
+   "top": 8,
+   "outline": [
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     -3
+    ],
+    [
+     -4,
+     -3
+    ],
+    [
+     -4,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "storeys": [
+    {
+     "id": "1",
+     "sill": 4,
+     "head": 5.8,
+     "opening": "sash"
+    }
+   ],
+   "courses": [
+    {
+     "at": 3.2,
+     "high": 0.2,
+     "out": 0.1
+    }
+   ],
+   "base": {
+    "to": 3.2,
+    "of": "stone",
+    "foot": {
+     "to": 0.4,
+     "of": "stone",
+     "out": 0.1,
+     "cap": {
+      "from": 0.36,
+      "to": 0.5,
+      "out": 0.14,
+      "of": "stone"
+     }
+    }
+   },
+   "walls": [
+    {
+     "id": "a",
+     "bays": [
+      {
+       "id": "a1",
+       "at": 2,
+       "lights": 1
+      },
+      {
+       "id": "a2",
+       "at": 4.4,
+       "lights": 1
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "bays": [
+      {
+       "id": "b1",
+       "at": 2,
+       "lights": 2
+      },
+      {
+       "id": "b2",
+       "at": 6,
+       "lights": 1
+      }
+     ],
+     "ground": [
+      {
+       "id": "b-shop",
+       "is": "shop",
+       "at": 4,
+       "wide": 3
+      }
+     ]
+    },
+    {
+     "id": "c",
+     "bays": [
+      {
+       "id": "c1",
+       "at": 3,
+       "lights": 1
+      }
+     ]
+    },
+    {
+     "id": "d"
+    }
+   ],
+   "crowns": [
+    {
+     "corners": [
+      0,
+      4
+     ]
+    }
+   ],
+   "roofs": [
+    {
+     "of": "tin",
+     "at": 8.1
+    }
+   ],
+   "glass floors": []
+  }
+ ]
+}

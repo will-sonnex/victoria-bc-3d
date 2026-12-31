@@ -1,0 +1,10 @@
+# What there is to install for all of it: light, materials, the explorer. For a walk through a town requirements-small.txt is enough
+numpy
+scipy
+pillow
+scikit-image
+shapely
+fonttools
+embreex
+OpenEXR
+astc-encoder-py

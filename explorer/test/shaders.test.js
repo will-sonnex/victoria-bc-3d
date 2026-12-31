@@ -1,0 +1,4 @@
+// What Safari's graphics on Apple's chips can't take: a value handed "flat" from corner to dot, in programs that draw big meshes. It brought a game down.
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+const lab = new URL("../..", import.meta.url).pathname, files = ["desktop", "explorer/player", "engine/player", "engine/light", "engine/kit", "engine/hands", "engine/look"].filter((d) => fs.existsSync(lab + d)).flatMap((d) => fs.readdirSync(lab + d).filter((f) => /\.(js|mjs|html)$/.test(f)).map((f) => `${d}/${f}`));
+test("no drawing program hands anything over flat", () => { assert(files.includes("explorer/player/shaders.js")); for (const f of files) { const t = fs.readFileSync(lab + f, "utf8").match(/\bflat\s+(centroid\s+)?(in|out)\s+[^;]{0,60};/); assert(!t, `${f}: ${t?.[0]}`); } });

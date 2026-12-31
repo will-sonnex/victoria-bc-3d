@@ -1,0 +1,18 @@
+{
+  "name": "street-engine",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Draws a real street from a plain description of it, as in life and as a cartoon.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "peerDependencies": {
+    "playwright": "*"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  }
+}

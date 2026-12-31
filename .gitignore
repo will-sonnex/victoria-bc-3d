@@ -1,0 +1,14 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+/cache/
+/places/*/colours/
+.DS_Store
+/package.json
+/package-lock.json
+/CACHE/
+/DATA/
+/sources/homes/FAULTS.md
+.turn
+/MY-DATA/

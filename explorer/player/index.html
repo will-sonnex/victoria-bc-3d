@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Explorer</title><link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #20262b; color: #fff; font: 500 16px/1.45 system-ui, sans-serif; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; } #view { touch-action: none; outline: 0; } #old { opacity: 0; pointer-events: none; transition: opacity .8s; } #old.on { opacity: 1; transition: none; }
+  h1 { font: 700 36px/1.2 system-ui, sans-serif; letter-spacing: -.02em; margin: 0 0 6px; } h2 { font: 700 16px/1.35 system-ui, sans-serif; margin: 0 0 6px; } p { margin: 0 0 10px; } button { font: inherit; color: inherit; cursor: pointer; }
+  #load { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; padding: 20px; background: linear-gradient(#5d7486, #c7a98a 70%, #6d5a4b); transition: opacity .8s; } #load p { max-width: 34em; } .ready #load { opacity: 0; pointer-events: none; }
+  #bar { width: 240px; height: 5px; margin: 14px 0 8px; border-radius: 3px; background: #0004; overflow: hidden; } #bar i { display: block; height: 100%; width: 4%; background: #fff; transition: width .4s; } #note { min-height: 1.5em; } .card-picture { width: min(560px, 100%, max(130px, (100vh - 210px) * 1.9)); aspect-ratio: 1200 / 630; margin: 0 0 18px; border-radius: 12px; box-shadow: 0 6px 30px #0006; } .big { margin-top: 12px; padding: 9px 26px; border: 0; border-radius: 9px; background: #fff; color: #2b3a44; font-weight: 600; }
+  kbd { display: inline-block; min-width: 1.1em; padding: 0 5px; border-radius: 5px; background: #ffffff26; font: 600 .86em/1.6 system-ui, sans-serif; text-align: center; }
+  .card { position: fixed; border-radius: 12px; background: #10181dc4; font-size: 14px; transition: opacity .4s; } body:not(.ready) .card { opacity: 0; pointer-events: none; }
+  #places { top: 14px; left: 14px; padding: 6px; } #places button { display: block; width: 100%; padding: 4px 12px 4px 6px; border: 0; border-radius: 7px; background: none; text-align: left; } #places button:hover, #tools button:hover { background: #ffffff22; } #places button.here { background: #ffffff1c; }
+  #tools { left: 50%; bottom: 30px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px 10px; white-space: nowrap; } #tools button { padding: 4px 9px; border: 0; border-radius: 7px; background: none; } #tools span { padding: 0 7px; } #tools i { font-style: normal; } @media (max-width: 1020px) { #tools { flex-wrap: wrap; justify-content: center; width: min(620px, calc(100vw - 40px)); } #say { bottom: 118px; } }
+  /* with the mouse taken nothing can be clicked, so it all steps back a bit, but never goes */ .caught #tools { opacity: .8; transition: opacity 2s 8s; } .caught #places { opacity: .45; }
+  #hand { font-weight: 700; } #say { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); padding: 7px 16px; border-radius: 9px; background: #10181dc4; opacity: 0; transition: opacity .35s; pointer-events: none; text-align: center; } #say.on { opacity: 1; }
+  #tell { right: 14px; top: 14px; width: min(440px, calc(100vw - 28px)); max-height: calc(100vh - 110px); overflow: auto; padding: 14px 18px; box-sizing: border-box; } #tell pre { margin: 8px 0; font: 500 12px/1.55 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; } #tell a { color: inherit; } .shut { float: right; padding: 0 8px; border: 0; border-radius: 6px; background: #ffffff22; }
+  .bare .card { display: none; }
+  #spot { inset: 14px 14px auto auto; width: 170px; height: 170px; cursor: pointer; border: 2px solid #ffffffd0; box-sizing: border-box; } #spot.out { border-color: #e0912b; } .toon #spot, .toon #sheet { filter: saturate(1.45) brightness(1.04); } .caught #spot { opacity: .9; } @media (max-height: 420px) { #spot { width: 110px; height: 110px; } }
+  #atlas { position: fixed; inset: 26px; border-radius: 14px; overflow: hidden; background: #c9d6d6; box-shadow: 0 6px 40px #000a; color: #3c4a52; font-size: 14px; } #sheet { position: absolute; inset: 0; cursor: pointer; touch-action: none; outline: 0; } #maptools { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; } #maptools button { padding: 6px 13px; border: 0; border-radius: 8px; background: #fffffff0; box-shadow: 0 1px 4px #0004; font-weight: 600; } #maptools kbd { background: #3c4a5222; }
+  #maphint { position: absolute; top: 12px; left: 12px; margin: 0; padding: 6px 13px; border-radius: 8px; background: #fffffff0; box-shadow: 0 1px 4px #0004; }
+  #count { position: fixed; left: 14px; bottom: 40px; margin: 0; padding: 7px 10px; font: 500 12px/1.45 ui-monospace, monospace; background: #0009; border-radius: 7px; pointer-events: none; }
+  #credit { position: fixed; left: 0; right: 0; bottom: 0; padding: 3px 10px; text-align: center; font-size: 11px; color: #fffd; text-shadow: 0 1px 2px #000, 0 0 5px #000a; pointer-events: none; } [hidden] { display: none !important; }
+</style>
+<canvas id="view" tabindex="0"></canvas><canvas id="old"></canvas>
+<div id="load"><h1 id="title">Victoria Explorer</h1><p id="about">A piece of a real city, made on your computer as you fly through it: from a short description, not from photographs.</p><div id="bar"><i></i></div><div id="note">Loading</div></div>
+<div id="places" class="card"></div>
+<div id="tools" class="card"><span id="mouse"></span><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> fly</span><span><kbd>Space</kbd> up</span><span><kbd>C</kbd> down</span><span><kbd>Shift</kbd> faster</span><button id="tomap"><kbd>M</kbd> Map</button><button id="hand"><kbd>T</kbd> <i></i></button><button id="more"><kbd>H</kbd> Help</button></div>
+<canvas id="spot" class="card" title="The map (M)"></canvas>
+<div id="atlas" hidden><canvas id="sheet" tabindex="0"></canvas><div id="maptools"><button id="wider" aria-label="See more">−</button><button id="closer" aria-label="See closer">+</button><button id="where">Where am I?</button><button id="unmap"><kbd>Esc</kbd> Close</button></div><p id="maphint"><b>Click</b> to fly there. The line shows how far the city is described.</p></div>
+<div id="tell" class="card" hidden></div><div id="say"></div>
+<pre id="count" hidden></pre><div id="credit"></div>
+<!--files-->
+<script type="module" src="explorer/player/main.js"></script>
+</html>

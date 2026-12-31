@@ -1,0 +1,5 @@
+{"units": "metres; x east, y up, z south, from the middle of the map", "tile": "7_7",
+"houses": [
+{"id":"house 3727001","type":"edwardian cottage","seed":158,"outline":[[1427.1,610.6],[1427.7,596.9],[1419.8,596.5],[1419.2,610.3]],"foot":10.1,"ground":11.06,"top":14.9,"lie":[10.98,10.9,10.91,10.92],"ridge":17.01,"roof":[{"is":"gable","box":[[1419.8,596.53],[1419.2,610.28],[1427.1,610.62],[1427.7,596.87]],"ridge":17.01}],"door":[3,4.03,10.94],"front":3,"walk":12.13,"known":{"outline":"map","heights":"lidar","sort":"neighbours","roof":"lidar","walls":"neighbours","colours":"neighbours"},"walls":"stucco","colours":["#7b8f73","#ebe9e1","#3e4448"],"path":7.18},
+{"id":"house 3727002","type":"stucco box","seed":181,"outline":[[1454.5,662.8],[1449.1,663.8],[1449.2,664.5],[1445.6,665.1],[1446.5,669.9],[1450.0,669.2],[1451.0,674.8],[1456.5,673.8]],"foot":8.45,"ground":9.75,"top":16.03,"lie":[9.98,9.62,9.61,9.33,9.26,9.59,9.25,9.67],"door":[0,2.78,9.82],"front":0,"walk":18.29,"known":{"outline":"map","heights":"lidar","sort":"guess","walls":"neighbours","colours":"neighbours"},"walls":"stucco","colours":["#d9d0ae","#ebe9e1","#4d4a42"]}
+]}
